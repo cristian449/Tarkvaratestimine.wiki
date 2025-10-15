@@ -130,6 +130,32 @@ Need tehnikad on kasulikud olukordades, kus kood kasutab setTimeout, setInterval
 
 ### *  Kuidas mokkida fetch/axioskutset ja kontrollida toHaveBeenCalledWith ning erinevaid vastuseid mockResolvedValueOnce abil?
 
+
+Yks lihtne mustrit saab selle jaoks kasutada ja see on järgmine
+
+_import axios from 'axios';_
+_jest.mock('axios');_
+
+_test('fetches data', async () => {_
+  _axios.get.mockResolvedValueOnce({ data: { result: 123 } });_
+
+  _const res = await someFunctionThatCallsAxios();_
+  _expect(res).toEqual(123);_
+  _expect(axios.get).toHaveBeenCalledWith('/api/endpoint');_
+_});_
+
+
+Siin jest.mock('axios') muudab axios.get mock-funktsiooniks, ja sa saad mockResolvedValueOnce abil määrata, mida see returnib. 
+
+**fetch**
+
+Kui kasutad aga fetch, peab mockima kas globaalse fetchi või spetsiaalse fetch wrapperi.
+
+
+
+
+
+
 ### *  Kuidas mokkida klasse ja kontrollida mock.instances, konstruktori ja meetodite kutsungeid?
 
 Jest saab mockida ES6 klasse:
